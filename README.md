@@ -9,7 +9,7 @@
 **CACHAI-QA** es un framework de automatización de pruebas con enfoque **“Plug & Play”**. El usuario ingresa una URL y el sistema:
 
 1. escanea el sitio;
-2. identifica enlaces, imágenes, formularios y botones;
+2. detecta la presencia de enlaces, imágenes, formularios y botones;
 3. genera escenarios genéricos en lenguaje natural;
 4. ejecuta las pruebas con Playwright y/o Cucumber;
 5. entrega reportes HTML, JSON y Markdown, junto con un dashboard local.
@@ -17,6 +17,32 @@
 El objetivo es reducir la barrera de entrada a la automatización para PYMES, emprendedores, analistas QA y equipos que no tienen un área de QA dedicada.
 
 **Nota:** el repositorio reúne la documentación de Fase 1 y Fase 2, y el código del framework en `src/`. Las instrucciones de ejecución se aplican desde esa carpeta.
+
+## Alcance y límites
+
+CACHAI-QA realiza un **análisis no invasivo de solo lectura**. El sistema navega mediante solicitudes GET, lee el DOM y verifica el estado de los elementos; no modifica el estado del sitio evaluado.
+
+### Incluye
+
+- Ingreso de una URL accesible sin autenticación.
+- Navegación del dominio objetivo hasta la profundidad y el máximo de páginas configurados.
+- Detección de enlaces, imágenes, formularios y botones.
+- Verificación del estado HTTP de enlaces internos, carga de imágenes y errores de consola.
+- Verificación de presencia, visibilidad y estado de formularios y botones.
+- Reportes HTML/JSON/Markdown y dashboard local.
+
+### No incluye
+
+- Inicio de sesión, registro, MFA o autenticación.
+- Llenado de campos, envío de formularios o solicitudes POST/PUT/PATCH/DELETE.
+- Clics sobre botones o enlaces que ejecuten acciones.
+- Flujos transaccionales (compra, pago, reserva) o validación de lógica de negocio.
+- Contenido protegido por autenticación.
+- Pentesting, pruebas de carga, regresión visual o auditoría WCAG completa.
+
+La detección de formularios y botones es **estructural**: se registra su presencia, visibilidad y estado, sin interactuar con ellos. Si la URL requiere autenticación, solo se analiza el contenido accesible públicamente. El acceso autenticado mediante sesión reutilizada (`storageState`) queda fuera del MVP y se considera una mejora futura.
+
+> El escaneo debe realizarse sobre sitios propios o con autorización expresa. La herramienta no evade controles de acceso, CAPTCHA ni medidas de autenticación.
 
 ## Estado actual
 
@@ -31,7 +57,8 @@ CACHAI-QA se encuentra en un **MVP funcional local** y cuenta con un workflow de
 | Auditoría local desde el dashboard | ✅ Operativo |
 | GitHub Actions | ✅ Validado con ejecución en GitHub |
 | BrowserStack / Safari | ✅ Implementado; requiere credenciales reales para la ejecución end-to-end |
-| Informe final consolidado | 🟡 Pendiente |
+| Documentación de alcance | ✅ Actualizada (21-11-2026) |
+| Demo final | 🟡 En preparación |
 
 El repositorio se organiza en `Fase 1/`, `Fase 2/`, `src/` y este `README.md`. La configuración de CI vive en `.github/workflows/qa.yml`.
 
