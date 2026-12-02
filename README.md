@@ -16,7 +16,7 @@
 
 El objetivo es reducir la barrera de entrada a la automatización para PYMES, emprendedores, analistas QA y equipos que no tienen un área de QA dedicada.
 
-**Nota:** el repositorio reúne la documentación de Fase 1 y Fase 2, y el código del framework en `src/`. Las instrucciones de ejecución se aplican desde esa carpeta.
+**Nota:** el repositorio reúne la documentación de Fase 1, Fase 2 y Fase 3, y el código del framework en `src/`. Las instrucciones de ejecución se aplican desde esa carpeta.
 
 ## Alcance y límites
 
@@ -57,10 +57,12 @@ CACHAI-QA se encuentra en un **MVP funcional local** y cuenta con un workflow de
 | Auditoría local desde el dashboard | ✅ Operativo |
 | GitHub Actions | ✅ Validado con ejecución en GitHub |
 | BrowserStack / Safari | ✅ Implementado; requiere credenciales reales para la ejecución end-to-end |
-| Documentación de alcance | ✅ Actualizada (21-11-2026) |
+| Documentación de alcance | ✅ Al día |
+| Documentación Fase 3 | 🟡 En preparación |
+| Licencia | ✅ MIT |
 | Demo final | 🟡 En preparación |
 
-El repositorio se organiza en `Fase 1/`, `Fase 2/`, `src/` y este `README.md`. La configuración de CI vive en `.github/workflows/qa.yml`.
+El repositorio se organiza en `Fase 1/`, `Fase 2/`, `Fase 3/`, `src/`, este `README.md` y `LICENSE`. La configuración de CI vive en `.github/workflows/qa.yml`.
 
 ## Tecnologías Utilizadas
 
@@ -163,7 +165,7 @@ Chrome utiliza la instalación del sistema.
 
 La forma recomendada para el usuario final es la opción **[7] Configurar .env** del menú.
 
-También se puede editar manualmente `src/.env`.
+También se puede copiar `src/.env.example` a `src/.env` y editar los valores.
 
 Variables mínimas:
 
@@ -173,6 +175,8 @@ CRAWL_DEPTH=1
 MAX_PAGES=50
 HEADLESS=true
 ```
+
+El listado completo (timeouts, concurrencia, dominios bloqueados, patrones ignorados, reportes, etc.) está documentado en `src/.env.example`.
 
 Variables opcionales para GitHub Actions:
 
@@ -281,7 +285,7 @@ El workflow está en:
 .github/workflows/qa.yml
 ```
 
-Se ejecuta manualmente desde **Actions → CACHAI-QA QA Pipeline**. Permite configurar URL, elementos, profundidad, páginas, motor y navegadores. Publica `scan` y `reports` como artefactos.
+Se ejecuta manualmente desde **Actions → CACHAI-QA QA Pipeline**. Permite configurar URL, elementos, profundidad, páginas, motor, navegadores, máximo de enlaces por página (`max_links`) y fallo ante defectos (`fail_on_defects`). Publica `scan` y `reports` como artefactos.
 
 El dashboard incluye una pestaña **GitHub Actions** para:
 
@@ -302,19 +306,21 @@ El dashboard incluye una pestaña **GitHub Actions** para:
 - Defectos: `reports/defectos-<host>-<fecha>.md`.
 - Scans: `scan-report/`.
 
-El dashboard local muestra:
+El dashboard local tiene cinco pestañas:
 
 - **Inicio:** salud general y errores.
-- **Escaneos:** rápidos, completos, personalizados, automatizados y favoritos.
+- **Escaneos:** rápidos, completos, personalizados, automatizados y guardados; incluye la auditoría local (barra de avance, estado por etapa, log y cancelación).
 - **Ejecuciones:** historial Playwright/Cucumber y detalle de errores.
 - **GitHub Actions:** ejecuciones remotas, configuración, importación, historial de reportes, eliminación y detalle de errores.
-- **Auditoría local:** barra de avance, estado por etapa, log y cancelación.
+- **¿Qué es CACHAI-QA?:** información del proyecto.
 
-Los scans locales se nombran como:
+Los scans locales generados desde el menú o el dashboard usan:
 
 ```text
 <host>-<modo>-<fecha>.json
 ```
+
+Los ejecutados por CLI o importados pueden variar (`<host>-<fecha>.json`, `browserstack-<fecha>.json`).
 
 Los scans importados desde GitHub Actions:
 
@@ -348,3 +354,9 @@ El equipo gestiona el desarrollo del proyecto utilizando el framework ágil **Sc
 5. **Integración cloud:** Playwright en BrowserStack (Chrome, Firefox y WebKit/Safari), con túnel automático para sitios locales.
 6. **Reportes y dashboard:** consolida resultados, errores y defectos en HTML, JSON, Markdown y panel local.
 7. **CI/CD:** workflow de GitHub Actions con jobs de escaneo, pruebas y publicación de artefactos.
+
+## Licencia
+
+Este proyecto se distribuye bajo la licencia **MIT**. Consulta [LICENSE](LICENSE) para el texto completo.
+
+Copyright (c) 2026 CACHAI-QA Team (Alex Puebla, Jose Valdivia).
